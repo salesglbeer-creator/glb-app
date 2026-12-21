@@ -43,9 +43,8 @@ body{overflow:hidden}
    the bottom, so no dark edge can show anywhere, not even while iOS is still sizing the window. */
 html.bare,html.bare body{background:#FFFFFF}
 .bare #stage{background:none}
-/* Opened from the home screen (iOS 26), height:100% can come out one status bar short; the large
-   viewport is the whole screen, so the app reaches the bottom edge. */
-@media (display-mode: standalone){.bare #holder,.bare #device,.bare #screen{bottom:auto;height:100lvh!important}}
+/* With the default status bar the app starts below it, so it is exactly as tall as the window
+   (inset 0). 100lvh would add the status bar height again and push the tab bar off the screen. */
 #install{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 104px);max-width:460px;margin:0 auto;
   background:#fff;color:#14181D;border-radius:22px;padding:18px 20px;box-shadow:0 18px 50px rgba(11,15,20,.35);font:400 17px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 #install b{font-weight:600}
